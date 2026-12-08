@@ -59,11 +59,17 @@ class PostgresServer:
         ).with_bind_ports(5432, self.port)
 
     def start(self) -> None:
-        """Start the server; return once it accepts connections."""
-        if self._container is None:
-            self._container = self._new_container()
+        """Start the server; return once it accepts connections.
+
+        The first call creates the container; later calls restart the stopped
+        container, so the data survives an outage.
+        """
         try:
-            self._container.start()
+            if self._container is None:
+                self._container = self._new_container()
+                self._container.start()
+            else:
+                self._container.get_wrapped_container().start()
         except Exception as exc:
             raise RuntimeError(
                 "Cannot start the Postgres test container; Docker must be "
@@ -80,9 +86,15 @@ class PostgresServer:
                 time.sleep(0.2)
 
     def stop(self) -> None:
-        """Stop the server; the port then refuses connections."""
+        """Stop the server, keeping its data; the port then refuses connections."""
+        if self._container is not None:
+            self._container.get_wrapped_container().stop()
+
+    def remove(self) -> None:
+        """Remove the container for good (session teardown)."""
         if self._container is not None:
             self._container.stop()
+            self._container = None
 
     def is_running(self) -> bool:
         try:
@@ -100,7 +112,7 @@ def postgres() -> Iterator[PostgresServer]:
     try:
         yield server
     finally:
-        server.stop()
+        server.remove()
 
 
 @pytest.fixture()
