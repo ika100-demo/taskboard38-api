@@ -1,7 +1,7 @@
 ---
 spec_id: 002-keep-tasks-in-postgres-and-answer-503
 title: Keep tasks in Postgres and answer 503 while the database is unreachable
-status: building
+status: done
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard38-gitops:001-persistent-tasks-in-postgres-viewed-and
@@ -170,3 +170,4 @@ The shared title rules add a `rule` key to the 422 `detail` entries; `loc`, `msg
 - 2026-12-08 created from the system plan, with its criteria (spec 147)
 - 2026-12-08 approved
 - 2026-12-08 building
+- 2026-12-08 done
