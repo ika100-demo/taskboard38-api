@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from . import __version__
 from .logging_config import configure_logging
 from .metrics import MetricsMiddleware
+from .tasks import router as tasks_router
 from .tracing import configure_tracing, tracing_enabled
 
 configure_logging(level=os.environ.get("LOG_LEVEL", "INFO"))
@@ -51,3 +52,6 @@ def ping() -> dict[str, str]:
 def metrics() -> Response:
     """Prometheus scrape endpoint."""
     return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
+app.include_router(tasks_router)
