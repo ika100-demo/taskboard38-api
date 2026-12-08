@@ -41,6 +41,7 @@ tasks:
   parallel_safe: false
   depends_on: []
   added_by: red-check
+  done: true
 ---
 
 # Plan — 002 Keep tasks in Postgres and answer 503 while the database is unreachable
