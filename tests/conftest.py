@@ -12,7 +12,9 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
+from scripts.contract_pytest import Send
 from taskboard38_api.main import app
+from taskboard38_api.tasks.store import TaskStore, get_task_store
 
 _USER = "taskboard"
 _PASSWORD = "taskboard"  # noqa: S105  # throwaway test container credential
@@ -24,6 +26,26 @@ _START_TIMEOUT = 60.0
 def client() -> TestClient:
     """A TestClient for the FastAPI application."""
     return TestClient(app)
+
+
+@pytest.fixture()
+def contract_send() -> Iterator[Send]:
+    """Contract cases against the app with an in-memory store (no Docker needed)."""
+    app.dependency_overrides[get_task_store] = lambda: TaskStore()
+    test_client = TestClient(app)
+
+    def send(endpoint: str, body: dict[str, Any]) -> tuple[int, Any]:
+        method, path = endpoint.split(" ", 1)
+        response = test_client.request(method, path, json=body)
+        try:
+            return response.status_code, response.json()
+        except ValueError:
+            return response.status_code, response.text
+
+    try:
+        yield send
+    finally:
+        app.dependency_overrides.pop(get_task_store, None)
 
 
 def _free_port() -> int:

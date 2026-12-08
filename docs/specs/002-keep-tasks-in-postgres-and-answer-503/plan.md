@@ -18,6 +18,7 @@ tasks:
   covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.5, AC-002.6]
   parallel_safe: true
   depends_on: [t1]
+  done: true
 - id: t3
   title: Map title validation errors to contract rule ids
   files: [src/taskboard38_api/tasks/validation.py, tests/test_task_validation.py]

@@ -31,5 +31,9 @@ def test_list_all_returns_copy() -> None:
     assert len(store.list_all()) == 1
 
 
+def test_ping_is_true() -> None:
+    assert TaskStore().ping() is True
+
+
 def test_get_task_store_is_singleton() -> None:
     assert get_task_store() is get_task_store()
