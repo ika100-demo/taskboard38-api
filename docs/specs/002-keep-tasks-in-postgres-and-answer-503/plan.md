@@ -24,6 +24,7 @@ tasks:
   covers: [AC-002.4]
   parallel_safe: true
   depends_on: []
+  done: true
 - id: t4
   title: Wire lifespan, DB-aware /ready, 503 and 422 handlers
   files: [src/taskboard38_api/main.py, src/taskboard38_api/tasks/router.py, src/taskboard38_api/tasks/__init__.py, tests/test_health.py]
