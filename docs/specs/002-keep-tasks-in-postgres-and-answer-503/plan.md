@@ -10,6 +10,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Add the Postgres task store, schema and test fixtures
     files: [src/taskboard38_api/tasks/db.py, src/taskboard38_api/tasks/store.py, tests/conftest.py, tests/test_task_store.py, tests/test_task_db.py, tests/test_task_store_postgres.py, docs/env-vars.md]
