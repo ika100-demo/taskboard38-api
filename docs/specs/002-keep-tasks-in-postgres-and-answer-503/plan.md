@@ -32,6 +32,7 @@ tasks:
   covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.4, AC-002.5, AC-002.6]
   parallel_safe: true
   depends_on: [t2, t3]
+  done: true
 - id: deps
   title: 'Add the missing dependencies: fixture database_url, fixture database_url, fixture database_url, fixture database_url,
     fixture database_url, fixture database_url, fixture database_url, fixture database_url, fixture database_url, fixture
