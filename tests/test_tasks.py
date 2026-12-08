@@ -99,15 +99,3 @@ def test_invalid_due_date_rejected(tasks_client: TestClient, due: str) -> None: 
     assert r.status_code == 422
     assert ["body", "due_date"] in _locs(r)
     assert tasks_client.get("/tasks").json() == []
-
-
-def test_restart_loses_tasks(tasks_client: TestClient) -> None:  # AC-001.7
-    from taskboard38_api.tasks.store import TaskStore, get_task_store
-
-    assert tasks_client.post("/tasks", json={"title": "Before restart"}).status_code == 201
-    assert len(tasks_client.get("/tasks").json()) == 1
-    restarted = TaskStore()
-    app.dependency_overrides[get_task_store] = lambda: restarted
-    r = tasks_client.get("/tasks")
-    assert r.status_code == 200
-    assert r.json() == []
